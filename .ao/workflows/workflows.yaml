@@ -1,0 +1,100 @@
+default_workflow_ref: originate-loan
+
+workflows:
+  - id: originate-loan
+    name: "Full Loan Origination Pipeline"
+    description: "End-to-end loan origination — intake through document generation with manual review for edge cases"
+    phases:
+      - normalize-application
+      - extract-application
+      - verify-identity
+      - analyze-credit
+      - verify-income
+      - calculate-ratios
+      - underwrite-loan:
+          on_verdict:
+            approve:
+              target: generate-documents
+            conditional-approve:
+              target: generate-documents
+            deny:
+              target: generate-documents
+            refer-to-manual:
+              target: senior-review
+            rework:
+              target: verify-income
+          max_rework_attempts: 2
+      - senior-review:
+          on_verdict:
+            approve:
+              target: generate-documents
+            conditional-approve:
+              target: generate-documents
+            deny:
+              target: generate-documents
+            rework:
+              target: analyze-credit
+          max_rework_attempts: 2
+      - generate-documents
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: quick-prequalification
+    name: "Quick Pre-Qualification"
+    description: "Expedited pre-qualification assessment — lighter verification, advisory output only"
+    phases:
+      - normalize-application
+      - extract-application
+      - analyze-credit
+      - calculate-ratios
+      - underwrite-loan:
+          on_verdict:
+            approve:
+              target: generate-documents
+            conditional-approve:
+              target: generate-documents
+            deny:
+              target: generate-documents
+            refer-to-manual:
+              target: generate-documents
+            rework:
+              target: analyze-credit
+          max_rework_attempts: 1
+      - generate-documents
+
+  - id: resubmit-application
+    name: "Resubmit with Additional Documentation"
+    description: "For applications resubmitted after initial denial or request for more documentation"
+    phases:
+      - verify-income
+      - calculate-ratios
+      - underwrite-loan:
+          on_verdict:
+            approve:
+              target: generate-documents
+            conditional-approve:
+              target: generate-documents
+            deny:
+              target: generate-documents
+            refer-to-manual:
+              target: senior-review
+            rework:
+              target: verify-income
+          max_rework_attempts: 1
+      - senior-review:
+          on_verdict:
+            approve:
+              target: generate-documents
+            conditional-approve:
+              target: generate-documents
+            deny:
+              target: generate-documents
+            rework:
+              target: verify-income
+          max_rework_attempts: 1
+      - generate-documents

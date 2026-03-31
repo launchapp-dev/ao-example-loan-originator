@@ -1,0 +1,48 @@
+{
+  "product_id": "fha-standard",
+  "product_name": "FHA Standard 30-Year Fixed",
+  "agency": "Federal Housing Administration (HUD)",
+  "loan_limits": {
+    "standard_low_cost": 498257,
+    "high_cost_area": 1149825
+  },
+  "credit_requirements": {
+    "minimum_fico_for_max_ltv": 580,
+    "minimum_fico_for_90pct_ltv": 500,
+    "below_500_not_eligible": true
+  },
+  "dti_limits": {
+    "max_front_end_dti": 31,
+    "max_back_end_dti": 43,
+    "back_end_exception_auto_approve": 50,
+    "back_end_exception_manual": 57,
+    "exception_requires": "strong compensating factors documented in file"
+  },
+  "ltv_limits": {
+    "max_ltv_fico_580_plus": 96.5,
+    "max_ltv_fico_500_to_579": 90,
+    "down_payment_minimum": 3.5
+  },
+  "mip": {
+    "upfront_mip_pct": 1.75,
+    "annual_mip_pct_30yr_over_90ltv": 0.55,
+    "annual_mip_pct_30yr_under_90ltv": 0.50,
+    "mip_duration": "life of loan if LTV > 90% at origination; 11 years if LTV <= 90%"
+  },
+  "waiting_periods": {
+    "chapter_7_bankruptcy": "2 years from discharge",
+    "chapter_13_bankruptcy": "1 year of payment plan, court approval",
+    "foreclosure": "3 years from completion",
+    "deed_in_lieu": "3 years"
+  },
+  "reserves_required": {
+    "minimum": "Not required by FHA, but lenders may overlay",
+    "recommended": "1 month PITI"
+  },
+  "special_requirements": {
+    "mip_note": "Mortgage Insurance Premium required for life of loan (>90% LTV); cannot be cancelled",
+    "property_condition": "FHA appraisal with minimum property standards; certain conditions must be repaired prior to closing",
+    "debt_collection": "Medical collections may be excluded from DTI calculation; non-medical must be included",
+    "identity_of_interest": "Special rules apply for family member transactions"
+  }
+}

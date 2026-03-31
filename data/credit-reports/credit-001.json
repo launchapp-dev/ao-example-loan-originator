@@ -1,0 +1,52 @@
+{
+  "report_id": "CR-2024-001",
+  "borrower_name": "Michael Torres",
+  "pull_date": "2024-01-15",
+  "bureau": "Experian",
+  "fico_score": 782,
+  "score_factors": [
+    "Length of credit history",
+    "Low credit utilization",
+    "No recent derogatory marks"
+  ],
+  "payment_history": {
+    "on_time_payments": 98,
+    "total_payments": 100,
+    "on_time_pct": 98.0,
+    "late_30_day": 2,
+    "late_60_day": 0,
+    "late_90_day": 0,
+    "last_late_payment_date": "2019-03-01"
+  },
+  "accounts": {
+    "open": 8,
+    "closed": 5,
+    "total": 13,
+    "oldest_account_years": 14.2,
+    "average_account_age_years": 8.7
+  },
+  "revolving_credit": {
+    "total_limit": 52000,
+    "total_balance": 8200,
+    "utilization_pct": 15.8
+  },
+  "installment_debt": {
+    "auto_loan_balance": 18500,
+    "auto_loan_monthly": 480,
+    "student_loan_balance": 22000,
+    "student_loan_monthly": 220
+  },
+  "mortgage_tradelines": [
+    {
+      "type": "mortgage",
+      "status": "none",
+      "note": "First-time homebuyer — no prior mortgage history"
+    }
+  ],
+  "derogatory_marks": [],
+  "recent_inquiries": {
+    "last_12_months": 2,
+    "last_6_months": 1
+  },
+  "public_records": []
+}

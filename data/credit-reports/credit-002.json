@@ -1,0 +1,44 @@
+{
+  "report_id": "CR-2024-002",
+  "borrower_name": "Aisha Okonkwo",
+  "pull_date": "2024-01-15",
+  "bureau": "TransUnion",
+  "fico_score": 712,
+  "score_factors": [
+    "High credit card utilization",
+    "Limited credit history length",
+    "Recent credit inquiries"
+  ],
+  "payment_history": {
+    "on_time_payments": 87,
+    "total_payments": 91,
+    "on_time_pct": 95.6,
+    "late_30_day": 3,
+    "late_60_day": 1,
+    "late_90_day": 0,
+    "last_late_payment_date": "2022-11-15"
+  },
+  "accounts": {
+    "open": 7,
+    "closed": 2,
+    "total": 9,
+    "oldest_account_years": 5.8,
+    "average_account_age_years": 3.4
+  },
+  "revolving_credit": {
+    "total_limit": 18500,
+    "total_balance": 11200,
+    "utilization_pct": 60.5
+  },
+  "installment_debt": {
+    "student_loan_balance": 58000,
+    "student_loan_monthly": 620
+  },
+  "mortgage_tradelines": [],
+  "derogatory_marks": [],
+  "recent_inquiries": {
+    "last_12_months": 4,
+    "last_6_months": 3
+  },
+  "public_records": []
+}

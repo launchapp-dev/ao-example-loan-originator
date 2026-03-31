@@ -1,0 +1,48 @@
+{
+  "borrower_id": "app-001",
+  "borrower_name": "Michael Torres",
+  "documentation_type": "W2_employee",
+  "primary_employer": {
+    "name": "Dell Technologies",
+    "address": "One Dell Way, Round Rock, TX 78664",
+    "phone": "512-728-8000",
+    "hr_contact": "HR Direct Line",
+    "verification_status": "verified",
+    "employment_start": "2018-03-15",
+    "current_title": "Senior Software Engineer",
+    "employment_type": "full-time"
+  },
+  "w2_history": [
+    {
+      "year": 2023,
+      "box_1_wages": 145200,
+      "box_12_codes": {"D": 22500},
+      "employer": "Dell Technologies"
+    },
+    {
+      "year": 2022,
+      "box_1_wages": 138500,
+      "box_12_codes": {"D": 20000},
+      "employer": "Dell Technologies"
+    }
+  ],
+  "ytd_paystub": {
+    "period_end": "2024-01-05",
+    "ytd_gross": 5000,
+    "pay_frequency": "biweekly",
+    "base_salary": 150000,
+    "bonus_ytd": 0
+  },
+  "co_borrower_income": {
+    "name": "Sandra Torres",
+    "employer": "Austin Medical Center",
+    "title": "Registered Nurse",
+    "employment_start": "2017-08-01",
+    "w2_2023": 86400,
+    "w2_2022": 82800,
+    "ytd_2024_gross": 14400,
+    "pay_frequency": "biweekly",
+    "employment_type": "full-time"
+  },
+  "other_income": []
+}

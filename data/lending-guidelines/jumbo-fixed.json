@@ -1,0 +1,52 @@
+{
+  "product_id": "jumbo-fixed",
+  "product_name": "Jumbo Fixed Rate (Non-Conforming)",
+  "agency": "Portfolio / Non-Agency",
+  "loan_limits": {
+    "minimum": 766551,
+    "maximum": 3000000,
+    "super_jumbo_threshold": 1500000
+  },
+  "credit_requirements": {
+    "minimum_fico": 700,
+    "preferred_fico": 740,
+    "super_jumbo_minimum_fico": 720,
+    "super_jumbo_preferred_fico": 760
+  },
+  "dti_limits": {
+    "max_back_end_dti": 38,
+    "super_jumbo_max_dti": 36,
+    "no_exceptions_above_max": true
+  },
+  "ltv_limits": {
+    "max_ltv_primary_under_1_5m": 85,
+    "max_ltv_primary_over_1_5m": 80,
+    "max_ltv_second_home": 75,
+    "max_ltv_investment": 70,
+    "no_pmi_available": true,
+    "note": "Jumbo loans require sufficient down payment to meet LTV; no PMI product available"
+  },
+  "waiting_periods": {
+    "chapter_7_bankruptcy": "7 years from discharge",
+    "chapter_13_bankruptcy": "4 years from discharge",
+    "foreclosure": "7 years from completion",
+    "deed_in_lieu": "7 years",
+    "note": "More conservative than conventional — portfolio risk is retained"
+  },
+  "reserves_required": {
+    "minimum_months_piti": 12,
+    "super_jumbo_minimum": 18,
+    "liquid_asset_requirement": "Assets must be in verified, accessible accounts; retirement funds counted at 60%"
+  },
+  "income_requirements": {
+    "self_employed_years_minimum": 2,
+    "self_employed_income_method": "24-month average of Schedule C net income + depreciation add-back",
+    "variable_income_method": "24-month average; declining income trend may require 12-month average if more conservative",
+    "bonus_commission_method": "24-month average with proof of continuance"
+  },
+  "special_requirements": {
+    "appraisal": "Two appraisals required for loans > $1.5M",
+    "title": "Lender's title insurance required; enhanced policy for loans > $1M",
+    "note": "Super-jumbo (>$1.5M) has additional review requirements including senior underwriter sign-off"
+  }
+}

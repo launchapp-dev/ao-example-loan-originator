@@ -1,0 +1,67 @@
+{
+  "borrower": {
+    "first_name": "Robert",
+    "last_name": "Vasquez",
+    "dob": "1979-04-30",
+    "ssn_masked": "XXX-XX-2218",
+    "marital_status": "divorced",
+    "dependents": 1,
+    "email": "r.vasquez@example.com",
+    "phone": "555-0364",
+    "current_address": {
+      "street": "714 Elm Street",
+      "city": "Phoenix",
+      "state": "AZ",
+      "zip": "85003",
+      "years_at_address": 1
+    },
+    "previous_address": {
+      "street": "2205 Desert Rose Ave",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "zip": "85254",
+      "years_at_address": 4
+    }
+  },
+  "co_borrower": null,
+  "loan": {
+    "type": "fha-standard",
+    "purpose": "purchase",
+    "amount": 198000,
+    "term_months": 360,
+    "rate_estimate": 7.5,
+    "down_payment": 10500
+  },
+  "property": {
+    "address": "3318 Cactus Wren Rd, Phoenix, AZ 85016",
+    "type": "single_family",
+    "estimated_value": 208500,
+    "occupancy": "primary",
+    "estimated_annual_taxes": 2900,
+    "estimated_annual_insurance": 1200,
+    "monthly_hoa": 0
+  },
+  "employment": {
+    "employer": "Maricopa County Public Works",
+    "job_title": "Maintenance Technician",
+    "employment_type": "W2",
+    "start_date": "2022-09-15",
+    "years_employed": 1.4,
+    "self_employed": false
+  },
+  "stated_financials": {
+    "gross_monthly_income": 4800,
+    "total_assets": 18500,
+    "liquid_assets": 12000,
+    "retirement_assets": 6500,
+    "existing_monthly_obligations": 2100
+  },
+  "obligations": {
+    "auto_loan_monthly": 520,
+    "student_loan_monthly": 280,
+    "credit_card_minimum_monthly": 850,
+    "child_support_monthly": 450,
+    "other_monthly": 0,
+    "total_monthly_debt": 2100
+  }
+}

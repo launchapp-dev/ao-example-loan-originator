@@ -1,0 +1,66 @@
+{
+  "borrower": {
+    "first_name": "Aisha",
+    "last_name": "Okonkwo",
+    "dob": "1996-11-08",
+    "ssn_masked": "XXX-XX-7743",
+    "marital_status": "single",
+    "dependents": 0,
+    "email": "a.okonkwo@example.com",
+    "phone": "555-0287",
+    "current_address": {
+      "street": "302 Cedar Park Ln, Apt 8B",
+      "city": "Charlotte",
+      "state": "NC",
+      "zip": "28202",
+      "years_at_address": 2
+    },
+    "previous_address": {
+      "street": "891 University Ave",
+      "city": "Durham",
+      "state": "NC",
+      "zip": "27701",
+      "years_at_address": 3
+    }
+  },
+  "co_borrower": null,
+  "loan": {
+    "type": "conventional-30yr",
+    "purpose": "purchase",
+    "amount": 276000,
+    "term_months": 360,
+    "rate_estimate": 7.125,
+    "down_payment": 15000
+  },
+  "property": {
+    "address": "1156 Magnolia Terrace, Charlotte, NC 28203",
+    "type": "condominium",
+    "estimated_value": 291000,
+    "occupancy": "primary",
+    "estimated_annual_taxes": 3800,
+    "estimated_annual_insurance": 1400,
+    "monthly_hoa": 285
+  },
+  "employment": {
+    "employer": "Bank of America",
+    "job_title": "Financial Analyst II",
+    "employment_type": "W2",
+    "start_date": "2021-06-01",
+    "years_employed": 2.9,
+    "self_employed": false
+  },
+  "stated_financials": {
+    "gross_monthly_income": 7800,
+    "total_assets": 42000,
+    "liquid_assets": 28000,
+    "retirement_assets": 14000,
+    "existing_monthly_obligations": 1100
+  },
+  "obligations": {
+    "auto_loan_monthly": 0,
+    "student_loan_monthly": 620,
+    "credit_card_minimum_monthly": 480,
+    "other_monthly": 0,
+    "total_monthly_debt": 1100
+  }
+}

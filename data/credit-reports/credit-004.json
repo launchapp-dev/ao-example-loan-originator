@@ -1,0 +1,55 @@
+{
+  "report_id": "CR-2024-004",
+  "borrower_name": "Priya Chandrasekaran",
+  "pull_date": "2024-01-15",
+  "bureau": "Experian",
+  "fico_score": 748,
+  "score_factors": [
+    "Excellent payment history",
+    "Good credit mix",
+    "Moderate utilization"
+  ],
+  "payment_history": {
+    "on_time_payments": 156,
+    "total_payments": 158,
+    "on_time_pct": 98.7,
+    "late_30_day": 2,
+    "late_60_day": 0,
+    "late_90_day": 0,
+    "last_late_payment_date": "2020-08-01"
+  },
+  "accounts": {
+    "open": 10,
+    "closed": 7,
+    "total": 17,
+    "oldest_account_years": 19.5,
+    "average_account_age_years": 11.3
+  },
+  "revolving_credit": {
+    "total_limit": 85000,
+    "total_balance": 28000,
+    "utilization_pct": 32.9
+  },
+  "installment_debt": {
+    "investment_property_mortgage_balance": 380000,
+    "investment_property_mortgage_monthly": 1250,
+    "auto_loan_balance": 52000,
+    "auto_loan_monthly": 1100
+  },
+  "mortgage_tradelines": [
+    {
+      "type": "mortgage",
+      "status": "current",
+      "balance": 380000,
+      "payment": 1250,
+      "on_time_pct": 100,
+      "note": "Investment property — rental income offsets this payment (see income docs)"
+    }
+  ],
+  "derogatory_marks": [],
+  "recent_inquiries": {
+    "last_12_months": 3,
+    "last_6_months": 2
+  },
+  "public_records": []
+}

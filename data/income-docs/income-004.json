@@ -1,0 +1,53 @@
+{
+  "borrower_id": "app-004",
+  "borrower_name": "Priya Chandrasekaran",
+  "documentation_type": "self_employed",
+  "business": {
+    "name": "Chandrasekaran Consulting LLC",
+    "ein": "XX-XXXXXXX",
+    "type": "LLC",
+    "ownership_pct": 100,
+    "industry": "Management Consulting",
+    "years_in_business": 2.2,
+    "formed": "2022-01-01",
+    "primary_clients": ["TechCorp Inc", "Meridian Capital", "BlueShield Partners"]
+  },
+  "tax_returns_1040": [
+    {
+      "year": 2023,
+      "agi": 198000,
+      "schedule_c_net_profit": 224000,
+      "business_depreciation": 8500,
+      "home_office_deduction": 14400,
+      "qualified_business_income_deduction": 44800,
+      "total_1040_income_line_9": 198000
+    },
+    {
+      "year": 2022,
+      "agi": 142000,
+      "schedule_c_net_profit": 165000,
+      "business_depreciation": 6200,
+      "home_office_deduction": 14400,
+      "qualified_business_income_deduction": 33000,
+      "total_1040_income_line_9": 142000,
+      "note": "First year in business — ramp-up phase; income growing significantly"
+    }
+  ],
+  "co_borrower_w2": {
+    "name": "Vikram Chandrasekaran",
+    "employer": "UCSF Medical Center",
+    "title": "Attending Physician",
+    "employment_start": "2015-07-01",
+    "w2_2023": 265000,
+    "w2_2022": 258000,
+    "ytd_2024_gross": 22083,
+    "pay_frequency": "semi-monthly"
+  },
+  "rental_income": {
+    "property": "Investment property — 2BR condo, Oakland CA",
+    "gross_monthly_rent": 3800,
+    "qualifying_rental_income": 2850,
+    "note": "75% of gross rental per agency guidelines; fully documented via lease and bank statements"
+  },
+  "other_income": []
+}

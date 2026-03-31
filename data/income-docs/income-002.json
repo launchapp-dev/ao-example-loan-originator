@@ -1,0 +1,47 @@
+{
+  "borrower_id": "app-002",
+  "borrower_name": "Aisha Okonkwo",
+  "documentation_type": "W2_employee",
+  "primary_employer": {
+    "name": "Bank of America",
+    "address": "100 North Tryon Street, Charlotte, NC 28202",
+    "phone": "704-386-5000",
+    "hr_contact": "HR Solutions Center",
+    "verification_status": "verified",
+    "employment_start": "2021-06-01",
+    "current_title": "Financial Analyst II",
+    "employment_type": "full-time"
+  },
+  "w2_history": [
+    {
+      "year": 2023,
+      "box_1_wages": 88400,
+      "box_12_codes": {"D": 6000},
+      "employer": "Bank of America"
+    },
+    {
+      "year": 2022,
+      "box_1_wages": 82000,
+      "box_12_codes": {"D": 5500},
+      "employer": "Bank of America"
+    }
+  ],
+  "ytd_paystub": {
+    "period_end": "2024-01-12",
+    "ytd_gross": 7200,
+    "pay_frequency": "biweekly",
+    "base_salary": 92000,
+    "bonus_ytd": 0
+  },
+  "prior_employment": [
+    {
+      "employer": "Wells Fargo",
+      "title": "Credit Analyst I",
+      "start": "2019-09-01",
+      "end": "2021-05-31",
+      "reason_for_leaving": "lateral move / promotion",
+      "w2_2020": 62000
+    }
+  ],
+  "other_income": []
+}

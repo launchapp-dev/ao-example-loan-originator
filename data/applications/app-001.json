@@ -1,0 +1,69 @@
+{
+  "borrower": {
+    "first_name": "Michael",
+    "last_name": "Torres",
+    "dob": "1982-06-15",
+    "ssn_masked": "XXX-XX-4521",
+    "marital_status": "married",
+    "dependents": 2,
+    "email": "m.torres@example.com",
+    "phone": "555-0142",
+    "current_address": {
+      "street": "1847 Maple Grove Dr",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78701",
+      "years_at_address": 6
+    },
+    "previous_address": null
+  },
+  "co_borrower": {
+    "first_name": "Sandra",
+    "last_name": "Torres",
+    "dob": "1984-03-22",
+    "ssn_masked": "XXX-XX-8832",
+    "employer": "Austin Medical Center",
+    "job_title": "Registered Nurse",
+    "employment_start": "2017-08-01",
+    "stated_monthly_income": 7200
+  },
+  "loan": {
+    "type": "conventional-30yr",
+    "purpose": "purchase",
+    "amount": 385000,
+    "term_months": 360,
+    "rate_estimate": 6.875,
+    "down_payment": 115000
+  },
+  "property": {
+    "address": "4203 Riverside Blvd, Austin, TX 78704",
+    "type": "single_family",
+    "estimated_value": 500000,
+    "occupancy": "primary",
+    "estimated_annual_taxes": 9800,
+    "estimated_annual_insurance": 2400,
+    "monthly_hoa": 0
+  },
+  "employment": {
+    "employer": "Dell Technologies",
+    "job_title": "Senior Software Engineer",
+    "employment_type": "W2",
+    "start_date": "2018-03-15",
+    "years_employed": 6.1,
+    "self_employed": false
+  },
+  "stated_financials": {
+    "gross_monthly_income": 12500,
+    "total_assets": 210000,
+    "liquid_assets": 140000,
+    "retirement_assets": 70000,
+    "existing_monthly_obligations": 850
+  },
+  "obligations": {
+    "auto_loan_monthly": 480,
+    "student_loan_monthly": 220,
+    "credit_card_minimum_monthly": 150,
+    "other_monthly": 0,
+    "total_monthly_debt": 850
+  }
+}

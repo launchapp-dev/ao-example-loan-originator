@@ -1,0 +1,68 @@
+{
+  "report_id": "CR-2024-003",
+  "borrower_name": "Robert Vasquez",
+  "pull_date": "2024-01-15",
+  "bureau": "Equifax",
+  "fico_score": 578,
+  "score_factors": [
+    "Multiple derogatory marks",
+    "High credit utilization",
+    "Recent late payments",
+    "Short employment history at current job"
+  ],
+  "payment_history": {
+    "on_time_payments": 64,
+    "total_payments": 88,
+    "on_time_pct": 72.7,
+    "late_30_day": 12,
+    "late_60_day": 8,
+    "late_90_day": 4,
+    "last_late_payment_date": "2023-10-01"
+  },
+  "accounts": {
+    "open": 11,
+    "closed": 8,
+    "total": 19,
+    "oldest_account_years": 18.3,
+    "average_account_age_years": 7.2
+  },
+  "revolving_credit": {
+    "total_limit": 24000,
+    "total_balance": 20800,
+    "utilization_pct": 86.7
+  },
+  "installment_debt": {
+    "auto_loan_balance": 24500,
+    "auto_loan_monthly": 520,
+    "student_loan_balance": 28000,
+    "student_loan_monthly": 280
+  },
+  "mortgage_tradelines": [],
+  "derogatory_marks": [
+    {
+      "type": "collection",
+      "creditor": "Southwest Medical Group",
+      "amount": 1850,
+      "opened": "2022-04-01",
+      "status": "unpaid",
+      "note": "Medical collection — unpaid"
+    },
+    {
+      "type": "collection",
+      "creditor": "Capital One",
+      "amount": 3200,
+      "opened": "2023-01-15",
+      "status": "unpaid",
+      "note": "Credit card charge-off"
+    },
+    {
+      "type": "late_payment_pattern",
+      "note": "Persistent 30/60 day lates on auto loan and credit cards 2022-2023"
+    }
+  ],
+  "recent_inquiries": {
+    "last_12_months": 7,
+    "last_6_months": 5
+  },
+  "public_records": []
+}

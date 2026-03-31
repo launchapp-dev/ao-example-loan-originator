@@ -1,0 +1,50 @@
+{
+  "product_id": "conventional-30yr",
+  "product_name": "Conventional 30-Year Fixed",
+  "agency": "Fannie Mae / Freddie Mac conforming",
+  "loan_limits": {
+    "standard": 766550,
+    "high_cost_area": 1149825
+  },
+  "credit_requirements": {
+    "minimum_fico": 620,
+    "preferred_fico": 740,
+    "minimum_for_best_rates": 760
+  },
+  "dti_limits": {
+    "max_front_end_dti": 36,
+    "max_back_end_dti": 43,
+    "back_end_exception_with_compensating_factors": 50,
+    "compensating_factors": [
+      "reserves >= 12 months PITI",
+      "residual income > 20% above guideline",
+      "credit score >= 720",
+      "LTV <= 80%"
+    ]
+  },
+  "ltv_limits": {
+    "max_ltv_primary": 97,
+    "max_ltv_second_home": 90,
+    "max_ltv_investment": 85,
+    "pmi_required_above_ltv": 80,
+    "max_cltv": 97
+  },
+  "waiting_periods": {
+    "chapter_7_bankruptcy": "4 years from discharge",
+    "chapter_13_bankruptcy": "2 years from discharge",
+    "foreclosure": "7 years from completion",
+    "deed_in_lieu": "4 years",
+    "short_sale": "4 years"
+  },
+  "reserves_required": {
+    "primary_residence_1_unit": "2 months PITI",
+    "if_ltv_over_90": "3 months PITI",
+    "if_second_home": "2 months PITI",
+    "if_investment": "6 months PITI"
+  },
+  "special_requirements": {
+    "pmi_note": "Private Mortgage Insurance required when LTV > 80%; lender-paid or borrower-paid options available",
+    "appraisal": "Full interior/exterior appraisal required",
+    "title": "Lender's title insurance required"
+  }
+}

@@ -1,0 +1,196 @@
+phases:
+  normalize-application:
+    mode: command
+    command:
+      program: bash
+      args:
+        - "-c"
+        - "scripts/normalize.sh data/applications/{{dispatch_input}}"
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  extract-application:
+    mode: agent
+    agent: intake-processor
+    directive: |
+      Extract structured loan application data from the normalized application file.
+
+      1. Read output/<loan-id>/raw-application.json (created by the normalize phase)
+      2. Extract ALL fields: borrower demographics, co-borrower (if present), loan details,
+         property information, stated income, employment, assets
+      3. Identify any data gaps — fields that are missing, ambiguous, or inconsistent
+      4. Write the extraction result to output/<loan-id>/extraction.json
+      5. Write a brief status summary to output/<loan-id>/normalize-status.json
+
+      The loan-id is the LOAN-YYYY-NNN identifier found in raw-application.json.
+      Do not proceed if raw-application.json is missing or malformed — return an error in normalize-status.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  verify-identity:
+    mode: agent
+    agent: identity-verifier
+    directive: |
+      Verify the borrower's identity using the extracted application data.
+
+      1. Read output/<loan-id>/extraction.json
+      2. Cross-reference all identity fields: full name, DOB, SSN (masked), address history
+      3. Check for fraud indicators and watchlist matches
+      4. Assess occupancy intent consistency
+      5. Write results to output/<loan-id>/identity-verification.json
+
+      Fields required in output:
+      - verified: boolean
+      - identity_score: 0-100 (100 = fully verified, no flags)
+      - risk_flags: array of specific flags found
+      - watchlist_hits: array (empty if none)
+      - notes: narrative explanation
+
+      An identity_score < 60 should trigger heightened scrutiny in later phases.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  analyze-credit:
+    mode: agent
+    agent: credit-analyst
+    directive: |
+      Analyze the credit profile for this loan application.
+
+      1. Read output/<loan-id>/extraction.json to identify the borrower and loan type
+      2. Load the corresponding credit report from data/credit-reports/credit-<NNN>.json
+         (match the application number — app-001 uses credit-001.json, etc.)
+      3. Perform full credit analysis per your system prompt guidelines
+      4. Load data/lending-guidelines/<loan-type>.json to compare against minimum credit requirements
+      5. Write credit-analysis.json to output/<loan-id>/
+
+      Flag any derogatory marks and calculate exact waiting periods from discharge/resolution dates.
+      The creditworthiness_verdict field must clearly indicate whether credit meets guidelines.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  verify-income:
+    mode: agent
+    agent: income-verifier
+    directive: |
+      Verify income and employment for this loan application.
+
+      1. Read output/<loan-id>/extraction.json for stated income and employment details
+      2. Load the income documentation from data/income-docs/income-<NNN>.json
+      3. Calculate qualifying monthly income using appropriate methodology (W-2 vs. self-employed vs. other)
+      4. Compare documented income to stated income — flag discrepancies >10%
+      5. Assess income stability and continuity
+      6. Write income-verification.json to output/<loan-id>/
+
+      For self-employed borrowers, use 24-month average from tax returns per agency guidelines.
+      Document every income source separately in income_breakdown.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calculate-ratios:
+    mode: command
+    command:
+      program: bash
+      args:
+        - "-c"
+        - "scripts/calculate-ratios.sh {{dispatch_input}}"
+      cwd_mode: project_root
+      timeout_secs: 60
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  underwrite-loan:
+    mode: agent
+    agent: underwriter
+    directive: |
+      Perform automated underwriting and render the loan decision.
+
+      1. Read all prior outputs from the output/<loan-id>/ directory:
+         - extraction.json (application data)
+         - identity-verification.json (identity/fraud check)
+         - credit-analysis.json (credit profile)
+         - income-verification.json (verified income)
+         - financial-ratios.json (DTI, LTV, housing expense ratio — from calculate-ratios command)
+      2. Load the applicable lending guidelines from data/lending-guidelines/
+      3. Use sequential-thinking to systematically work through all risk factors
+      4. Calculate overall risk score (0-100)
+      5. Apply hard thresholds first — any hard failure = DENY
+      6. For borderline cases (risk score 46-65, no hard failures), assess REFER-TO-MANUAL
+      7. Write underwriting-decision.json to output/<loan-id>/
+      8. Emit the decision contract as your final JSON output
+
+      Decision contract fields: verdict, reasoning, risk_score, conditions (for conditional-approve),
+      denial_reasons (for deny), risk_factors, compensating_factors, loan_amount_approved, rate_adjustment_bps.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+        - risk_score
+
+  senior-review:
+    mode: manual
+    directive: |
+      SENIOR UNDERWRITER MANUAL REVIEW
+
+      This loan has been referred for manual review by the automated underwriting system.
+
+      Review the underwriting package in output/<loan-id>/:
+      - extraction.json — application data
+      - identity-verification.json — identity/fraud findings
+      - credit-analysis.json — credit profile
+      - income-verification.json — income verification
+      - financial-ratios.json — DTI, LTV ratios
+      - underwriting-decision.json — automated underwriting findings (including why it was referred)
+
+      Apply your judgment on factors that automated underwriting flagged as complex:
+      - Self-employed income with variable results across years
+      - Recent significant life events
+      - Non-standard property types
+      - Compensating factors not fully captured by the scoring model
+      - Large loan amounts requiring elevated scrutiny
+
+      Enter your verdict: approve | conditional-approve | deny | rework (return to credit analysis)
+      Provide detailed reasoning for your decision.
+      If rework: specify exactly what additional information or analysis is needed.
+    decision_contract:
+      required_fields:
+        - verdict
+        - reasoning
+
+  generate-documents:
+    mode: agent
+    agent: doc-generator
+    directive: |
+      Generate the appropriate loan decision documents based on the underwriting outcome.
+
+      1. Read output/<loan-id>/underwriting-decision.json
+      2. If senior-review.json exists in output/<loan-id>/, use that verdict instead
+         (senior review overrides automated underwriting)
+      3. Based on the final verdict, generate the required documents:
+         - APPROVE: approval letter + closing checklist + preliminary closing disclosure
+         - CONDITIONAL-APPROVE: conditional approval letter listing all conditions
+         - DENY: denial letter with full adverse action notice (ECOA/FCRA compliant)
+         - Pre-qualification (quick-prequalification workflow): non-binding pre-qual letter
+
+      4. Use templates/ as the base for each document type
+      5. Write all documents to output/<loan-id>/loan-documents.md
+      6. Write final-summary.json to output/<loan-id>/ with: loan_id, verdict, loan_amount,
+         borrower_name, decision_date, key_factors (array), next_steps (array), document_types_generated (array)
+
+      For denial letters, ensure adverse action notice includes all ECOA-required fields:
+      specific denial reasons (top 4), credit bureau contact, right to free credit report within 60 days,
+      non-discrimination statement.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true

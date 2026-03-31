@@ -1,0 +1,37 @@
+{
+  "product_id": "conventional-15yr",
+  "product_name": "Conventional 15-Year Fixed",
+  "agency": "Fannie Mae / Freddie Mac conforming",
+  "loan_limits": {
+    "standard": 766550,
+    "high_cost_area": 1149825
+  },
+  "credit_requirements": {
+    "minimum_fico": 620,
+    "preferred_fico": 740
+  },
+  "dti_limits": {
+    "max_front_end_dti": 36,
+    "max_back_end_dti": 43,
+    "note": "Higher monthly payment means DTI is often the binding constraint for 15-year term"
+  },
+  "ltv_limits": {
+    "max_ltv_primary": 97,
+    "max_ltv_second_home": 90,
+    "max_ltv_investment": 85,
+    "pmi_required_above_ltv": 80
+  },
+  "waiting_periods": {
+    "chapter_7_bankruptcy": "4 years from discharge",
+    "chapter_13_bankruptcy": "2 years from discharge",
+    "foreclosure": "7 years from completion"
+  },
+  "reserves_required": {
+    "primary_residence_1_unit": "2 months PITI",
+    "note": "PITI is higher on 15-year — ensure reserves meet 2-month threshold of the higher payment"
+  },
+  "special_requirements": {
+    "rate_note": "Typically 0.5-0.75% lower rate than 30-year; significant interest savings over life of loan",
+    "qualification_note": "Qualifying payment is based on 15-year amortization — same income must support higher monthly payment"
+  }
+}

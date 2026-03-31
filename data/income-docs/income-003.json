@@ -1,0 +1,56 @@
+{
+  "borrower_id": "app-003",
+  "borrower_name": "Robert Vasquez",
+  "documentation_type": "W2_employee",
+  "primary_employer": {
+    "name": "Maricopa County Public Works",
+    "address": "301 W Jefferson St, Phoenix, AZ 85003",
+    "phone": "602-506-3535",
+    "hr_contact": "County HR Department",
+    "verification_status": "verified",
+    "employment_start": "2022-09-15",
+    "current_title": "Maintenance Technician III",
+    "employment_type": "full-time"
+  },
+  "w2_history": [
+    {
+      "year": 2023,
+      "box_1_wages": 56800,
+      "employer": "Maricopa County Public Works"
+    },
+    {
+      "year": 2022,
+      "box_1_wages": 18200,
+      "employer": "Maricopa County Public Works",
+      "note": "Partial year — started September 2022"
+    },
+    {
+      "year": 2022,
+      "box_1_wages": 21000,
+      "employer": "AZ Roadway Services LLC",
+      "note": "Prior employer — terminated May 2022"
+    }
+  ],
+  "employment_gaps": [
+    {
+      "start": "2022-05-15",
+      "end": "2022-09-14",
+      "duration_months": 4,
+      "explanation": "Laid off from AZ Roadway Services; collected unemployment; sought new position"
+    }
+  ],
+  "ytd_paystub": {
+    "period_end": "2024-01-05",
+    "ytd_gross": 4622,
+    "pay_frequency": "biweekly",
+    "base_salary": 57000,
+    "overtime_ytd": 0
+  },
+  "other_income": [
+    {
+      "type": "child_support_paid",
+      "monthly_obligation": 450,
+      "note": "Court-ordered child support — this is an OBLIGATION, not income"
+    }
+  ]
+}

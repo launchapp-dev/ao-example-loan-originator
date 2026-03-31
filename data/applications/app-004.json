@@ -1,0 +1,72 @@
+{
+  "borrower": {
+    "first_name": "Priya",
+    "last_name": "Chandrasekaran",
+    "dob": "1980-09-17",
+    "ssn_masked": "XXX-XX-6650",
+    "marital_status": "married",
+    "dependents": 2,
+    "email": "p.chandrasekaran@example.com",
+    "phone": "555-0491",
+    "current_address": {
+      "street": "2891 Pacific Heights Dr",
+      "city": "San Francisco",
+      "state": "CA",
+      "zip": "94115",
+      "years_at_address": 5
+    },
+    "previous_address": null
+  },
+  "co_borrower": {
+    "first_name": "Vikram",
+    "last_name": "Chandrasekaran",
+    "dob": "1978-02-28",
+    "ssn_masked": "XXX-XX-3341",
+    "employer": "UCSF Medical Center",
+    "job_title": "Attending Physician",
+    "employment_start": "2015-07-01",
+    "stated_monthly_income": 22000
+  },
+  "loan": {
+    "type": "jumbo-fixed",
+    "purpose": "purchase",
+    "amount": 1650000,
+    "term_months": 360,
+    "rate_estimate": 7.25,
+    "down_payment": 412500
+  },
+  "property": {
+    "address": "4417 Ashbury Heights Ave, San Francisco, CA 94117",
+    "type": "single_family",
+    "estimated_value": 2100000,
+    "occupancy": "primary",
+    "estimated_annual_taxes": 26250,
+    "estimated_annual_insurance": 9800,
+    "monthly_hoa": 0
+  },
+  "employment": {
+    "employer": "Chandrasekaran Consulting LLC",
+    "job_title": "Principal Consultant",
+    "employment_type": "self-employed",
+    "start_date": "2022-01-01",
+    "years_employed": 2.2,
+    "self_employed": true,
+    "business_type": "LLC",
+    "ownership_pct": 100
+  },
+  "stated_financials": {
+    "gross_monthly_income": 34000,
+    "total_assets": 980000,
+    "liquid_assets": 520000,
+    "retirement_assets": 460000,
+    "existing_monthly_obligations": 3200
+  },
+  "obligations": {
+    "auto_loan_monthly": 1100,
+    "student_loan_monthly": 0,
+    "credit_card_minimum_monthly": 850,
+    "investment_property_mortgage": 1250,
+    "other_monthly": 0,
+    "total_monthly_debt": 3200
+  }
+}
